@@ -4,3 +4,8 @@ target
 
 # ignore output fuzzing
 out
+
+# Nix
+.direnv
+result-*
+result

@@ -147,7 +147,7 @@ fn parse_array<'source>(lexer: &mut Lexer<'source, Token<'source>>) -> Result<Va
                 return Err((
                     "unexpected token here (context: array)".to_owned(),
                     lexer.span(),
-                ))
+                ));
             }
         }
         awaits_comma = !awaits_value;
@@ -178,7 +178,7 @@ fn parse_object<'source>(lexer: &mut Lexer<'source, Token<'source>>) -> Result<V
                         return Err((
                             "unexpected token here, expecting ':'".to_owned(),
                             lexer.span(),
-                        ))
+                        ));
                     }
                 }
                 let value = parse_value(lexer)?;
@@ -189,7 +189,7 @@ fn parse_object<'source>(lexer: &mut Lexer<'source, Token<'source>>) -> Result<V
                 return Err((
                     "unexpected token here (context: object)".to_owned(),
                     lexer.span(),
-                ))
+                ));
             }
         }
         awaits_comma = !awaits_key;
