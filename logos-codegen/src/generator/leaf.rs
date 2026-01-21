@@ -76,6 +76,7 @@ impl Generator<'_> {
                             $lex.trivia();
                             $offset = $lex.offset();
                             $context = None;
+                            $lex.ignored_leaves.clear();
                             #restart_lex
                         },
                         CallbackResult::Error(err) => {
@@ -83,6 +84,13 @@ impl Generator<'_> {
                         },
                         CallbackResult::DefaultError => {
                             return Some(Err(_make_error($lex)));
+                        },
+                        CallbackResult::Fallthrough => {
+                            $offset = $lex.offset();
+                            $lex.ignored_leaves.push($context.unwrap() as isize);
+                            $context = None;
+                            println!("{:?}", $lex.ignored_leaves);
+                            #restart_lex
                         },
                     }
                 }}

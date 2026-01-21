@@ -18,6 +18,9 @@ pub struct Lexer<'source, Token: Logos<'source>> {
 
     /// Extras associated with the `Token`.
     pub extras: Token::Extras,
+
+    /// should not be pub but ¯\_(ツ)_/¯
+    pub ignored_leaves: Vec<isize>,
 }
 
 impl<'source, Token> Debug for Lexer<'source, Token>
@@ -56,6 +59,7 @@ impl<'source, Token: Logos<'source>> Lexer<'source, Token> {
             extras,
             token_start: 0,
             token_end: 0,
+            ignored_leaves: vec![],
         }
     }
 
@@ -181,6 +185,7 @@ impl<'source, Token: Logos<'source>> Lexer<'source, Token> {
             extras: self.extras.into(),
             token_start: self.token_start,
             token_end: self.token_end,
+            ignored_leaves: vec![],
         }
     }
 
@@ -208,6 +213,7 @@ where
     fn clone(&self) -> Self {
         Lexer {
             extras: self.extras.clone(),
+            ignored_leaves: self.ignored_leaves.clone(),
             ..*self
         }
     }

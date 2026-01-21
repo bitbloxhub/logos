@@ -109,6 +109,8 @@ pub trait Logos<'source>: Sized {
 /// ```
 pub struct Skip;
 
+pub struct Fallthrough;
+
 /// Type that can be returned from a callback, either producing a field
 /// for a token, or skipping it.
 ///

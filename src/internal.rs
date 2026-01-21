@@ -1,5 +1,5 @@
 use crate::source::Chunk;
-use crate::{Filter, FilterResult, Logos, Skip};
+use crate::{Filter, FilterResult, Logos, Skip, Fallthrough};
 
 /// Trait used by the functions contained in the `Lexicon`.
 ///
@@ -34,6 +34,7 @@ pub enum CallbackResult<'a, L: Logos<'a>> {
     Error(L::Error),
     DefaultError,
     Skip,
+    Fallthrough,
 }
 
 pub trait CallbackRetVal<'a, P, L: Logos<'a>> {
@@ -246,5 +247,15 @@ impl<'a, L: Logos<'a>, E: Into<L::Error>> SkipRetVal<'a, L> for Result<Skip, E> 
             Ok(Skip) => SkipResult::Skip,
             Err(err) => SkipResult::Error(err.into()),
         }
+    }
+}
+
+impl<'a, L: Logos<'a>> CallbackRetVal<'a, (), L> for Fallthrough {
+    #[inline]
+    fn construct<C>(self, _con: C) -> CallbackResult<'a, L>
+    where
+        C: Fn(()) -> L,
+    {
+        CallbackResult::Fallthrough
     }
 }

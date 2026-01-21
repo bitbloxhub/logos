@@ -116,7 +116,7 @@ impl<'a> Generator<'a> {
                 #take_action_macro
                 #loop_luts
                 #make_token_fn
-                #[derive(Clone, Copy)]
+                #[derive(Clone, Copy, Debug)]
                 enum LogosLeaf {
                     #(#leaves_pascal = #leaves_index),*
                 }

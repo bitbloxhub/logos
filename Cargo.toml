@@ -76,6 +76,10 @@ ariadne = {version = "0.4", features = ["auto-color"]}
 chumsky = {version = "0.10.0" }
 
 [[example]]
+name = "ambig"
+path = "examples/ambig.rs"
+
+[[example]]
 doc-scrape-examples = true  # Only needed once, because requires dev-dependencies
 name = "brainfuck"
 path = "examples/brainfuck.rs"

@@ -16,14 +16,14 @@
 use std::env;
 
 use chumsky::prelude::*;
-use logos::Logos;
+use logos::{Fallthrough, Logos};
 
 /* ANCHOR: tokens */
 #[derive(Logos, Debug, PartialEq, Eq, Hash, Clone)]
 #[logos(skip r"[ \t\n]+")]
 #[logos(error = String)]
 enum Token {
-    #[token("+")]
+    #[token("+", |lex| Fallthrough)]
     Plus,
 
     #[token("-")]
